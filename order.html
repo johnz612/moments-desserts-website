@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order ahead · Moments Desserts & Café</title>
+<meta name="claude:search" content="Order-ahead page for Moments Desserts & Café in Ontario, California, styled like a food delivery app. Customers browse viennoiseries, salt breads, brioches, cookies, cakes, drinks and sandwiches with photos, pick quantities, review a cart with a total, and place a pickup order that Moments confirms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F2ECDF;--paper:#FBF8F1;--sand:#E6DCC6;--line:#DDD3BE;--ink:#26301E;--soft:#4C5640;--gold:#7A5C2A;--goldL:#D9BF8C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-variation-settings:"opsz" 11;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(14px,3vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{text-decoration:none;line-height:1}.logo b{font:700 24px "Bodoni Moda",serif;font-variation-settings:"opsz" 11}.logo small{display:block;font-size:9px;letter-spacing:.42em;margin-top:4px;color:var(--goldL)}
+.back{font-size:14px;text-decoration:none;opacity:.85;padding:10px 0}.back:hover{opacity:1}
+.hero{background:var(--ink);color:var(--cream);padding:18px 0 30px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-transform:uppercase;line-height:.95}
+.hero p{margin:10px 0 0;color:#D6CFBC;max-width:620px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{background:rgba(242,236,223,.12);border:1px solid rgba(242,236,223,.2);padding:6px 12px;border-radius:999px;font-size:13px}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><b>Moments</b><small>DESSERTS &amp; CAFÉ</small></a>
+<a class="back" href="index.html">← Back to site</a>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1>Order ahead</h1>
+<p>Pick your pastries, drinks and sandwiches, choose a pickup time, and place your order. Moments will confirm it before pickup.</p>
+<div class="pills"><span>Pickup · Ontario, California</span><span>Pay when you pick up</span><span>Selections rotate daily</span></div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:rgba(242,236,223,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:12px;display:flex;flex-direction:column;gap:10px}
+.search{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px}
+.search input{border:0;background:transparent;flex:1;font:inherit;font-size:16px;color:var(--ink);outline:none;min-height:44px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.cats a.on{background:var(--ink);color:var(--cream)}
+.catwrap{position:relative;display:flex;align-items:center;gap:6px}
+.catwrap .cats{flex:1;scroll-behavior:smooth;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+.catwrap .cats.l{--fl:28px}.catwrap .cats.r{--fr:28px}
+.ca{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:22px;line-height:1;display:grid;place-items:center;transition:opacity .2s}
+.ca:hover{border-color:var(--ink)}.ca[disabled]{opacity:.3;cursor:default}
+@media(hover:none){.ca{display:none}}
+</style>
+<div class="bar"><div class="wrap">
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search croissant, basque, matcha…" aria-label="Search the menu"></label>
+<div class="catwrap"><button type="button" class="ca" id="caL" aria-label="Scroll categories left">‹</button><nav class="cats" id="cats" aria-label="Menu categories"></nav><button type="button" class="ca" id="caR" aria-label="Scroll categories right">›</button></div>
+</div></div>
+
+<style>
+main section{padding-top:28px;scroll-margin-top:130px}
+main h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:0 0 4px}
+.note{margin:0 0 16px;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 12px 30px rgba(38,48,30,.12);transform:translateY(-2px)}
+.card.has{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pic{position:relative;aspect-ratio:1;background:var(--sand)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.qtag{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font:600 16px/1.3 Jost,sans-serif;font-variation-settings:normal}
+.info small{color:var(--soft);font-size:13px;line-height:1.35}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12px}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.price{font-weight:600}
+.add{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);font-size:22px;line-height:1;display:grid;place-items:center}
+.step{display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--cream);border-radius:999px;padding:2px}
+.step button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--cream);font-size:20px;line-height:1}
+.step button:hover{background:rgba(255,255,255,.12)}
+.step output{min-width:22px;text-align:center;font-weight:600}
+.empty{padding:40px 0;color:var(--soft);display:none}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mini .card{flex-direction:row;align-items:center;padding:10px 14px;gap:10px}.mini .card h3{flex:1}
+</style>
+<main class="wrap" id="menu"></main>
+<p class="wrap empty" id="empty">No items match your search.</p>
+<p class="wrap" style="color:var(--soft);font-size:13px;margin-top:40px">Photos are samples and may not show the exact item.</p>
+
+<style>
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px clamp(12px,3vw,32px) calc(12px + env(safe-area-inset-bottom));transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cartbar.show{transform:none}
+.cartbar button{width:100%;max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;border:0;border-radius:14px;background:var(--ink);color:var(--cream);padding:0 20px;box-shadow:0 14px 40px rgba(21,24,15,.35);font-size:16px}
+.cartbar .n{background:var(--goldL);color:var(--ink);border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px}
+.cartbar b{font-weight:600}
+.bump{animation:bump .35s ease}@keyframes bump{40%{transform:scale(1.04)}}
+</style>
+<div class="cartbar" id="cartbar"><button type="button" id="openCart"><span style="display:flex;align-items:center;gap:10px"><span class="n" id="cnt">0</span>View order</span><b id="tot">$0.00</b></button></div>
+
+<style>
+#sheet{border:0;padding:0;margin:auto 0 0 auto;height:100%;max-height:100%;width:min(480px,100%);background:var(--cream);color:var(--ink)}
+#sheet::backdrop{background:rgba(21,24,15,.55)}
+#sheet[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from{transform:translateX(100%)}}
+.sh{display:flex;flex-direction:column;height:100%}
+.sh header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.sh header h2{font-size:28px;font-weight:800;text-transform:uppercase}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:24px}
+.body{flex:1;overflow:auto;padding:8px 20px 20px}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--sand)}
+.li .nm{flex:1}
+.li .step{flex:none;background:transparent;color:var(--ink);border:1px solid var(--ink);gap:0}
+.li .step button{color:var(--ink)}.li .step button:hover{background:var(--sand)}
+.li .sub{flex:none;width:64px;text-align:right;font-weight:600;font-size:15px}.li b{font-weight:600;display:block;line-height:1.3}.li small{color:var(--soft);font-size:13px}
+.li .step{padding:0}.li .step button{width:32px;height:32px}
+.sum{display:flex;justify-content:space-between;padding:14px 0 4px;font-size:18px;font-weight:600}
+.fs{display:grid;gap:12px;margin-top:14px}
+.fs label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.fs input,.fs select,.fs textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:8px;background:var(--cream)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;border:0;background:var(--ink);color:var(--cream);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+#place{justify-content:space-between;padding:0 20px;min-height:56px;font-size:17px}#place:disabled{opacity:.6;cursor:wait}
+.done{text-align:center;padding:40px 10px}.done .ck{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;margin:0 auto 18px;font-size:34px}
+.done h3{font-size:30px;font-weight:800;text-transform:uppercase;margin:0 0 8px}.done .no{display:inline-block;background:var(--paper);border:1px dashed var(--ink);border-radius:8px;padding:8px 16px;font-weight:600;letter-spacing:.06em;margin:10px 0 16px}
+.msg{font-size:13px;color:var(--soft);margin:0;min-height:1.2em}
+.err{color:#9b2c1c}
+</style>
+<dialog id="sheet" aria-labelledby="sheetH">
+<div class="sh">
+<header><h2 id="sheetH">Your order</h2><button class="x" type="button" id="closeCart" aria-label="Close">×</button></header>
+<div class="body">
+<div id="lines"></div>
+<div class="sum"><span>Total</span><span id="tot2">$0.00</span></div>
+<p class="msg">Pay at pickup. Prices before tax.</p>
+<form class="fs" id="form" novalidate>
+<label>Name<input id="nm" autocomplete="name" required></label>
+<label>Phone<input id="ph" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<div class="two">
+<label>Pickup date<input id="dt" type="date" required></label>
+<label>Pickup time<select id="tm" required></select></label>
+</div>
+<label>Notes (optional)<textarea id="nt" rows="2" placeholder="Milk choice, cake message, allergies…"></textarea></label>
+</form>
+</div>
+<div class="foot">
+<p class="msg" id="fmsg" role="status"></p>
+<button class="btn" type="button" id="place"><span>Place order</span><span id="tot3" style="opacity:.8;font-weight:500"></span></button>
+</div>
+</div>
+</dialog>
+
+<script>
+{
+const P='img/o/';
+const M=[
+ {id:'vien',t:'Viennoiseries',n:'Baked fresh daily. Selections rotate and are subject to availability.',i:[
+  ['Classic Croissant',5.95,'croissant'],['Pain au Chocolat',6.95,'painchoc'],['Choco-Almond Croissant',7.95,'tray'],['Almond Croissant',7.75,'croissants'],['Cinnamon Roll Croissant',7.95,'cinnamon'],['Nutella Lava Roll Croissant',7.95,'tray'],['Fruit Danish',9.95,'danish'],['Kouign-Amann',6.50,'kouign'],['Ube Twist',5.99,'tray']]},
+ {id:'sav',t:'Savory croissants',i:[['Croissubi “Island Fire”',9.95,'hamcheese'],['Ham & Cheese Croissant',8.75,'hamcheese'],['Portuguese Sausage Croissant',9.95,'hamcheese'],['Smoked Salmon Pesto',10.98,'hamcheese']]},
+ {id:'salt',t:'Salt breads',i:[['Classic Salt Bread',4.95,'rolls'],['Ube Cheese',6.75,'rolls'],['Almond Salt Bread',7.15,'rolls'],['Corned Beef Salt Bread',7.50,'rolls'],['Garlic Cream Cheese',6.95,'rolls'],['Garlic Corned Beef Cream',8.95,'rolls'],['Pistachio Salt Bread',7.25,'rolls']]},
+ {id:'bri',t:'Brioches',i:[['Blueberry Brioche',6.75,'brioche'],['Guava Brioche',6.75,'brioche'],['Mango-Lilikoi Brioche',6.75,'brioche'],['Sunrise Brioche',6.75,'brioche'],['Ube Brioche',7.00,'brioche']]},
+ {id:'cook',t:'Deep dish cookies',i:[['“OG” Hawaiian Sea Salt',6.50,'cookie'],['White Choco Mac Nut',6.50,'cookie'],['Valrhona Crinkles',6.50,'cookie'],['Toasted Walnut Brownie',6.50,'cookie']]},
+ {id:'cake',t:'Cakes & tarts',i:[['Classic Basque',9.95,'basque'],['Ube Basque',9.95,'basque'],['Mango-Lilikoi Basque',10.95,'basque'],['Choco Royale Cake slice',12.95,'chococake'],['Exotic Mango Dome slice',12.95,'berrycake'],['Strawberry Guava Tart',8.75,'tart'],['Classic Tiramisu Box',14.95,'tiramisu'],['Classic Tiramisu (Gluten Free)',12.95,'tiramisu'],['Ube Coconut Tiramisu Box',15.75,'tiramisu'],['Whole Basque Cheesecake',null,'basque','Upon request: we\'ll confirm the price']]},
+ {id:'drk',t:'Drinks',n:'Choice of milk: whole or oat (add it in your notes).',i:[
+  ['Espresso',4.00,'espresso'],['Americano',5.00,'espresso'],['Latte',6.75,'icedlatte'],
+  ['Matcha Latte',{Hot:6.95,Iced:7.25},'matchahot'],['POG Matcha',7.50,'matcha','Passion orange guava with cold foam · iced 16oz'],['Double Matcha',8.75,'matcha','Ceremonial matcha with cold foam · iced 16oz'],
+  ['Hawaiian Latte',{Hot:6.95,Iced:7.25},'icedlatte','Macadamia nut syrup with caramel sauce'],['Salted Caramel Latte',{Hot:6.95,Iced:7.75},'icedlatte'],['Tiramisu Latte',{Hot:6.95,Iced:7.75},'icedlatte'],
+  ['Aloha Mocha',{Hot:7.50,Iced:7.95},'icedlatte','Valrhona mocha with coconut foam'],['Valrhona Mocha',{Hot:6.95,Iced:7.75},'icedlatte','House-made Valrhona chocolate'],['Affogato',8.95,'affogato','Double espresso over Italian vanilla gelato'],
+  ['Dulce Crème Latte',{Hot:6.95,Iced:7.75},'icedlatte','Seasonal: dulce de leche, warm spices, cinnamon'],['Passion Hibiscus Tea',5.75,'hibiscus','Caffeine-free'],['Herbal Mint Tea',5.75,'hibiscus','Caffeine-free']]},
+ {id:'add',t:'Add-ons',mini:true,i:[['Extra Syrup',0.75],['Extra Shot',3.50],['Extra scoop of ice cream',2.50],['Aloha Drink',3.00],['Water',3.25]]},
+ {id:'sand',t:'Sandwiches',n:'On our housemade brioche bun. Subject to daily availability.',i:[
+  ['Island Classic',14.95,'sandwich','Black Forest ham, fluffy egg, Swiss, dijon, béchamel'],['Smoked Salmon',15.95,'hamcheese','Smoked salmon, pesto mayo, cucumber, baby arugula'],['Caprese',12.95,'caprese','Mozzarella, tomato, basil pesto mayo, balsamic'],['Kettle-Style Potato Chips',1.50,null,'Hawaiian Original, add to any sandwich']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'$'+v.toFixed(2);
+const items={};
+M.forEach(c=>c.i.forEach((r,j)=>{const id=c.id+j;items[id]={id,name:r[0],price:r[1],img:r[2],desc:r[3]||'',cat:c.t,opt:typeof r[1]==='object'&&r[1]?Object.keys(r[1])[0]:null}}));
+let cart={};try{cart=JSON.parse(localStorage.getItem('moments-cart')||'{}')||{}}catch(e){cart={}}
+for(const k in cart)if(!items[k.split('|')[0]])delete cart[k];
+const save=()=>{try{localStorage.setItem('moments-cart',JSON.stringify(cart))}catch(e){}};
+const key=it=>it.opt?it.id+'|'+it.opt:it.id;
+const unit=(id,opt)=>{const p=items[id].price;return p&&typeof p==='object'?p[opt]:p};
+
+const cats=document.getElementById('cats'),menu=document.getElementById('menu');
+cats.innerHTML=M.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.t)}</a>`).join('');
+const priceTxt=it=>it.price==null?'Ask us':typeof it.price==='object'?money(it.price[it.opt]):money(it.price);
+const ctl=it=>{const q=cart[key(it)]||0;return q?`<div class="step"><button type="button" data-a="-" data-id="${it.id}" aria-label="Remove one ${esc(it.name)}">−</button><output aria-live="polite">${q}</output><button type="button" data-a="+" data-id="${it.id}" aria-label="Add one ${esc(it.name)}">+</button></div>`:`<button type="button" class="add" data-a="+" data-id="${it.id}" aria-label="Add ${esc(it.name)}">+</button>`};
+const qtyAll=id=>Object.entries(cart).filter(([k])=>k.split('|')[0]===id).reduce((a,[,q])=>a+q,0);
+const card=it=>{const q=qtyAll(it.id);
+ const opts=it.opt?`<div class="opts">${Object.keys(it.price).map(o=>`<button type="button" data-o="${o}" data-id="${it.id}" aria-pressed="${o===it.opt}">${o} ${money(it.price[o])}</button>`).join('')}</div>`:'';
+ if(!it.img)return `<article class="card${q?' has':''}" data-id="${it.id}"><div class="info"><h3>${esc(it.name)}</h3>${it.desc?`<small>${esc(it.desc)}</small>`:''}<div class="row"><span class="price">${priceTxt(it)}</span>${ctl(it)}</div></div></article>`;
+ return `<article class="card${q?' has':''}" data-id="${it.id}"><div class="pic"><img src="${P+it.img}.jpg" alt="" loading="lazy">${q?`<span class="qtag">${q} in order</span>`:''}</div><div class="info"><h3>${esc(it.name)}</h3>${it.desc?`<small>${esc(it.desc)}</small>`:''}${opts}<div class="row"><span class="price">${priceTxt(it)}</span>${ctl(it)}</div></div></article>`};
+const render=()=>{
+ const q=document.getElementById('q').value.trim().toLowerCase();let any=false;
+ menu.innerHTML=M.map(c=>{const list=c.i.map((r,j)=>items[c.id+j]).filter(it=>!q||(it.name+' '+it.desc+' '+c.t).toLowerCase().includes(q));
+  if(!list.length)return'';any=true;
+  return `<section id="${c.id}"><h2>${esc(c.t)}</h2>${c.n?`<p class="note">${esc(c.n)}</p>`:'<p class="note"></p>'}<div class="${c.mini?'grid mini':'grid'}">${list.map(card).join('')}</div></section>`}).join('');
+ document.getElementById('empty').style.display=any?'none':'block';
+ bar();watch();
+};
+const lines=()=>Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const [id,opt]=k.split('|');const it=items[id];const u=unit(id,opt);return{k,id,opt,q,it,u,sub:u==null?null:u*q}});
+const total=()=>lines().reduce((a,l)=>a+(l.sub||0),0);
+const bar=()=>{const n=lines().reduce((a,l)=>a+l.q,0);document.getElementById('cnt').textContent=n;document.getElementById('tot').textContent=money(total());
+ const cb=document.getElementById('cartbar');cb.classList.toggle('show',n>0);};
+const change=(k,d)=>{cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];save()};
+menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=items[b.dataset.id];if(!it)return;
+ if(b.dataset.o){it.opt=b.dataset.o}else{change(key(it),b.dataset.a==='+'?1:-1);const cb=document.querySelector('#cartbar button');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
+ const el=menu.querySelector(`.card[data-id="${it.id}"]`);if(el){el.outerHTML=card(it);const nb=menu.querySelector(`.card[data-id="${it.id}"] [data-a="${b.dataset.a||'+'}"]`)||menu.querySelector(`.card[data-id="${it.id}"] [data-o="${b.dataset.o}"]`);nb&&nb.focus()}
+ bar()});
+let t;document.getElementById('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(render,150)});
+
+let lockSpy=0;
+const setOn=id=>{const a=cats.querySelector(`[data-c="${id}"]`);cats.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a));if(a){const r=a.offsetLeft-cats.clientWidth/2+a.clientWidth/2;cats.scrollTo({left:r,behavior:'smooth'})}};
+cats.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(!a)return;e.preventDefault();const sec=document.getElementById(a.dataset.c);if(!sec)return;
+ lockSpy=Date.now()+900;setOn(a.dataset.c);const bar=document.querySelector('.bar').offsetHeight;
+ window.scrollTo({top:sec.getBoundingClientRect().top+scrollY-bar-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+cats.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&cats.scrollWidth>cats.clientWidth){cats.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const caL=document.getElementById('caL'),caR=document.getElementById('caR');
+const arrows=()=>{const l=cats.scrollLeft>4,r=cats.scrollLeft+cats.clientWidth<cats.scrollWidth-4;caL.disabled=!l;caR.disabled=!r;cats.classList.toggle('l',l);cats.classList.toggle('r',r)};
+caL.addEventListener('click',()=>cats.scrollBy({left:-cats.clientWidth*.7}));caR.addEventListener('click',()=>cats.scrollBy({left:cats.clientWidth*.7}));
+cats.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);setTimeout(arrows,50);
+let spy;const watch=()=>{spy&&spy.disconnect();spy=new IntersectionObserver(es=>{if(Date.now()<lockSpy)return;for(const e of es)if(e.isIntersecting)setOn(e.target.id)},{rootMargin:'-140px 0px -65% 0px'});menu.querySelectorAll('section').forEach(s=>spy.observe(s))};
+
+/* cart sheet */
+const sheet=document.getElementById('sheet'),L=document.getElementById('lines');
+const today=new Date(),pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const dt=document.getElementById('dt');dt.min=ymd(today);dt.value=ymd(today);
+const tm=document.getElementById('tm');tm.innerHTML='<option value="">Choose a time</option>'+Array.from({length:21},(_,i)=>{const h=8+Math.floor(i/2),m=i%2?'30':'00';const lab=`${(h-1)%12+1}:${m} ${h<12?'AM':'PM'}`;return `<option>${lab}</option>`}).join('');
+const drawLines=()=>{const ls=lines();
+ L.innerHTML=ls.length?ls.map(l=>`<div class="li">${l.it.img?`<img src="${P+l.it.img}.jpg" alt="">`:'<span style="width:56px"></span>'}<div class="nm"><b>${esc(l.it.name)}${l.opt?` · ${l.opt}`:''}</b><small>${l.u==null?'Price upon request':money(l.u)+' each'}</small></div><div class="step"><button type="button" data-k="${l.k}" data-d="-1" aria-label="Remove one">−</button><output>${l.q}</output><button type="button" data-k="${l.k}" data-d="1" aria-label="Add one">+</button></div><span class="sub">${l.sub==null?'—':money(l.sub)}</span></div>`).join(''):'<p class="msg" style="padding:20px 0">Your order is empty.</p>';
+ document.getElementById('tot2').textContent=money(total());setTot3()};
+L.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;change(b.dataset.k,+b.dataset.d);drawLines();render();if(!lines().length)sheet.close()});
+document.getElementById('openCart').addEventListener('click',()=>{drawLines();try{sheet.showModal()}catch(e){sheet.setAttribute('open','')}});
+document.getElementById('closeCart').addEventListener('click',()=>sheet.close());
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+
+const text=()=>{const ls=lines();const f=id=>document.getElementById(id).value.trim();
+ return ['Moments order',`Name: ${f('nm')}`,`Phone: ${f('ph')}`,`Pickup: ${f('dt')} at ${f('tm')}`,'',...ls.map(l=>`${l.q} × ${l.it.name}${l.opt?' ('+l.opt+')':''}${l.sub==null?' (price upon request)':' = '+money(l.sub)}`),'',`Total: ${money(total())}`,f('nt')?`Notes: ${f('nt')}`:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')};
+const ok=()=>{const miss=['nm','ph','dt','tm'].filter(id=>!document.getElementById(id).value.trim());const m=document.getElementById('fmsg');
+ if(!lines().length){m.textContent='Add at least one item.';m.classList.add('err');return false}
+ if(miss.length){m.textContent='Please add your name, phone, pickup date and time.';m.classList.add('err');document.getElementById(miss[0]).focus();return false}
+ m.classList.remove('err');m.textContent='';return true};
+const placeBtn=document.getElementById('place');
+const setTot3=()=>{document.getElementById('tot3').textContent=money(total())};
+let dbp=null;const getDb=()=>{if(!dbp)dbp=(async()=>{const c=window.claude;if(!c||!c.use)return null;const [db,user]=await Promise.all([c.use('db'),c.use('user')]);return db&&user?{db,user}:null})();return dbp};
+getDb();
+placeBtn.addEventListener('click',async()=>{if(!ok())return;const m=document.getElementById('fmsg');
+ placeBtn.disabled=true;m.classList.remove('err');m.textContent='Placing your order…';
+ const f=id=>document.getElementById(id).value.trim();
+ const no='M-'+Date.now().toString(36).slice(-5).toUpperCase();
+ const order={no,createdAt:new Date().toISOString(),status:'new',name:f('nm'),phone:f('ph'),pickupDate:f('dt'),pickupTime:f('tm'),notes:f('nt'),
+  items:lines().map(l=>({name:l.it.name,option:l.opt||'',qty:l.q,price:l.u})),total:Math.round(total()*100)/100};
+ try{
+  const timer=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000));
+  const ctx=await Promise.race([getDb(),timer]);
+  const demo=!ctx;
+  if(ctx){const id=await ctx.user.id();const ref=ctx.db.doc('orders/'+id);
+  const snap=await Promise.race([ref.get(),timer]);
+  const prev=snap.exists&&Array.isArray(snap.data().list)?snap.data().list.slice(-24):[];
+  await Promise.race([ref.set({list:[...prev,order]}),timer]);}
+  cart={};save();render();
+  document.querySelector('#sheet .body').innerHTML=`<div class="done"><div class="ck" aria-hidden="true">✓</div><h3>Order placed</h3><p class="msg">Thanks, <b></b>. Moments will review your order and confirm pickup for</p><p class="msg" id="pk"></p><div class="no">Order ${no}</div><p class="msg">Pay when you pick up.</p>${demo?'<p class="msg" style="margin-top:14px;padding:10px;border:1px dashed var(--gold);border-radius:8px">Preview mode: this order was not sent. Ordering goes live once the admin system is connected.</p>':''}</div>`;
+  document.querySelector('.done b').textContent=order.name;document.getElementById('pk').textContent=order.pickupDate+' at '+order.pickupTime;
+  document.querySelector('#sheet .foot').innerHTML='<button class="btn" type="button" id="doneBtn">Back to menu</button>';
+  document.getElementById('doneBtn').addEventListener('click',()=>location.reload());
+ }catch(e){
+  placeBtn.disabled=false;m.classList.add('err');
+  m.textContent=e.message==='unavailable'?'Online ordering isn\'t available right now. Please call or text 951-837-5264.':'Your order didn\'t go through. Please try again, or call or text 951-837-5264.';
+ }
+});
+render();setOn(M[0].id);
+}
+</script>
+</body>
+</html>

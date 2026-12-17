@@ -69,7 +69,6 @@ main h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:0 0 4px}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
 .card:hover{box-shadow:0 12px 30px rgba(38,48,30,.12);transform:translateY(-2px)}
-.soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#E6DCC6;color:#26301E}.soon b{font:700 26px "Bodoni Moda",serif}.soon small{font-size:12px;letter-spacing:.06em;color:#4C5640}
 .card.has{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .pic{position:relative;aspect-ratio:1;background:var(--sand)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -93,7 +92,7 @@ main h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:0 0 4px}
 </style>
 <main class="wrap" id="menu"></main>
 <p class="wrap empty" id="empty">No items match your search.</p>
-<p class="wrap" style="color:var(--soft);font-size:13px;margin-top:40px">Some photos show a similar item or another flavor.</p>
+<p class="wrap" style="color:var(--soft);font-size:13px;margin-top:40px">Photos are samples and may not show the exact item.</p>
 
 <style>
 .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px clamp(12px,3vw,32px) calc(12px + env(safe-area-inset-bottom));transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
@@ -164,21 +163,21 @@ main h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:0 0 4px}
 const P='img/o/';
 const M=[
  {id:'vien',t:'Viennoiseries',n:'Baked fresh daily. Selections rotate and are subject to availability.',i:[
-  ['Classic Croissant',5.95,'croissant'],['Pain au Chocolat',6.95,'painchoc'],['Choco-Almond Croissant',7.95,'chocoalmond'],['Almond Croissant',7.75,'soon'],['Cinnamon Roll Croissant',7.95,'cinnamon'],['Nutella Lava Roll Croissant',7.95,'lavaroll'],['Fruit Danish',9.95,'danish'],['Kouign-Amann',6.50,'soon'],['Ube Twist',5.99,'soon']]},
- {id:'sav',t:'Savory croissants',i:[['Croissubi “Island Fire”',9.95,'croissubi'],['Ham & Cheese Croissant',8.75,'soon'],['Portuguese Sausage Croissant',9.95,'sausage'],['Smoked Salmon Pesto',10.98,'soon']]},
- {id:'salt',t:'Salt breads',i:[['Classic Salt Bread',4.95,'saltclassic'],['Ube Cheese',6.75,'saltube'],['Almond Salt Bread',7.15,'rolls'],['Corned Beef Salt Bread',7.50,'rolls'],['Garlic Cream Cheese',6.95,'rolls'],['Garlic Corned Beef Cream',8.95,'rolls'],['Pistachio Salt Bread',7.25,'rolls']]},
+  ['Classic Croissant',5.95,'croissant'],['Pain au Chocolat',6.95,'painchoc'],['Choco-Almond Croissant',7.95,'chocoalmond'],['Almond Croissant',7.75,'croissants'],['Cinnamon Roll Croissant',7.95,'cinnamon'],['Nutella Lava Roll Croissant',7.95,'tray'],['Fruit Danish',9.95,'danish'],['Kouign-Amann',6.50,'kouign'],['Ube Twist',5.99,'tray']]},
+ {id:'sav',t:'Savory croissants',i:[['Croissubi “Island Fire”',9.95,'hamcheese'],['Ham & Cheese Croissant',8.75,'hamcheese'],['Portuguese Sausage Croissant',9.95,'hamcheese'],['Smoked Salmon Pesto',10.98,'hamcheese']]},
+ {id:'salt',t:'Salt breads',i:[['Classic Salt Bread',4.95,'rolls'],['Ube Cheese',6.75,'rolls'],['Almond Salt Bread',7.15,'rolls'],['Corned Beef Salt Bread',7.50,'rolls'],['Garlic Cream Cheese',6.95,'rolls'],['Garlic Corned Beef Cream',8.95,'rolls'],['Pistachio Salt Bread',7.25,'rolls']]},
  {id:'bri',t:'Brioches',i:[['Blueberry Brioche',6.75,'brioche'],['Guava Brioche',6.75,'guava'],['Mango-Lilikoi Brioche',6.75,'brioche'],['Sunrise Brioche',6.75,'brioche'],['Ube Brioche',7.00,'brioche']]},
- {id:'cook',t:'Deep dish cookies',i:[['“OG” Hawaiian Sea Salt',6.50,'cookie'],['White Choco Mac Nut',6.50,'cookiewhite'],['Valrhona Crinkles',6.50,'cookiecrinkle'],['Toasted Walnut Brownie',6.50,'cookie']]},
- {id:'cake',t:'Cakes & tarts',i:[['Classic Basque',9.95,'basque'],['Ube Basque',9.95,'basqueube'],['Mango-Lilikoi Basque',10.95,'basquemango'],['Choco Royale Cake slice',12.95,'soon'],['Exotic Mango Dome slice',12.95,'soon'],['Strawberry Guava Tart',8.75,'soon'],['Classic Tiramisu Box',14.95,'soon'],['Classic Tiramisu (Gluten Free)',12.95,'soon'],['Ube Coconut Tiramisu Box',15.75,'soon'],['Whole Basque Cheesecake',null,'basquewhole','Upon request: we\'ll confirm the price']]},
+ {id:'cook',t:'Deep dish cookies',i:[['“OG” Hawaiian Sea Salt',6.50,'cookie'],['White Choco Mac Nut',6.50,'cookie'],['Valrhona Crinkles',6.50,'cookie'],['Toasted Walnut Brownie',6.50,'cookie']]},
+ {id:'cake',t:'Cakes & tarts',i:[['Classic Basque',9.95,'basque'],['Ube Basque',9.95,'basqueube'],['Mango-Lilikoi Basque',10.95,'basquemango'],['Choco Royale Cake slice',12.95,'chococake'],['Exotic Mango Dome slice',12.95,'berrycake'],['Strawberry Guava Tart',8.75,'tart'],['Classic Tiramisu Box',14.95,'tiramisu'],['Classic Tiramisu (Gluten Free)',12.95,'tiramisu'],['Ube Coconut Tiramisu Box',15.75,'tiramisu'],['Whole Basque Cheesecake',null,'basque','Upon request: we\'ll confirm the price']]},
  {id:'drk',t:'Drinks',n:'Choice of milk: whole or oat (add it in your notes).',i:[
-  ['Espresso',4.00,'soon'],['Americano',5.00,'soon'],['Latte',6.75,'latte'],
-  ['Matcha Latte',{Hot:6.95,Iced:7.25},'soon'],['POG Matcha',7.50,'soon','Passion orange guava with cold foam · iced 16oz'],['Double Matcha',8.75,'soon','Ceremonial matcha with cold foam · iced 16oz'],
-  ['Hawaiian Latte',{Hot:6.95,Iced:7.25},'brand','Macadamia nut syrup with caramel sauce'],['Salted Caramel Latte',{Hot:6.95,Iced:7.75},'brand'],['Tiramisu Latte',{Hot:6.95,Iced:7.75},'brand'],
-  ['Aloha Mocha',{Hot:7.50,Iced:7.95},'brand','Valrhona mocha with coconut foam'],['Valrhona Mocha',{Hot:6.95,Iced:7.75},'brand','House-made Valrhona chocolate'],['Affogato',8.95,'soon','Double espresso over Italian vanilla gelato'],
-  ['Dulce Crème Latte',{Hot:6.95,Iced:7.75},'dulce','Seasonal: dulce de leche, warm spices, cinnamon'],['Passion Hibiscus Tea',5.75,'soon','Caffeine-free'],['Herbal Mint Tea',5.75,'soon','Caffeine-free']]},
+  ['Espresso',4.00,'espresso'],['Americano',5.00,'espresso'],['Latte',6.75,'latte'],
+  ['Matcha Latte',{Hot:6.95,Iced:7.25},'matchahot'],['POG Matcha',7.50,'matcha','Passion orange guava with cold foam · iced 16oz'],['Double Matcha',8.75,'matcha','Ceremonial matcha with cold foam · iced 16oz'],
+  ['Hawaiian Latte',{Hot:6.95,Iced:7.25},'icedlatte','Macadamia nut syrup with caramel sauce'],['Salted Caramel Latte',{Hot:6.95,Iced:7.75},'icedlatte'],['Tiramisu Latte',{Hot:6.95,Iced:7.75},'icedlatte'],
+  ['Aloha Mocha',{Hot:7.50,Iced:7.95},'icedlatte','Valrhona mocha with coconut foam'],['Valrhona Mocha',{Hot:6.95,Iced:7.75},'icedlatte','House-made Valrhona chocolate'],['Affogato',8.95,'affogato','Double espresso over Italian vanilla gelato'],
+  ['Dulce Crème Latte',{Hot:6.95,Iced:7.75},'dulce','Seasonal: dulce de leche, warm spices, cinnamon'],['Passion Hibiscus Tea',5.75,'hibiscus','Caffeine-free'],['Herbal Mint Tea',5.75,'hibiscus','Caffeine-free']]},
  {id:'add',t:'Add-ons',mini:true,i:[['Extra Syrup',0.75],['Extra Shot',3.50],['Extra scoop of ice cream',2.50],['Aloha Drink',3.00],['Water',3.25]]},
  {id:'sand',t:'Sandwiches',n:'On our housemade brioche bun. Subject to daily availability.',i:[
-  ['Island Classic',14.95,'soon','Black Forest ham, fluffy egg, Swiss, dijon, béchamel'],['Smoked Salmon',15.95,'soon','Smoked salmon, pesto mayo, cucumber, baby arugula'],['Caprese',12.95,'caprese','Mozzarella, tomato, basil pesto mayo, balsamic'],['Kettle-Style Potato Chips',1.50,null,'Hawaiian Original, add to any sandwich']]}
+  ['Island Classic',14.95,'sandwich','Black Forest ham, fluffy egg, Swiss, dijon, béchamel'],['Smoked Salmon',15.95,'hamcheese','Smoked salmon, pesto mayo, cucumber, baby arugula'],['Caprese',12.95,'caprese','Mozzarella, tomato, basil pesto mayo, balsamic'],['Kettle-Style Potato Chips',1.50,null,'Hawaiian Original, add to any sandwich']]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'$'+v.toFixed(2);
@@ -195,11 +194,10 @@ cats.innerHTML=M.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.t)}</a>`).j
 const priceTxt=it=>it.price==null?'Ask us':typeof it.price==='object'?money(it.price[it.opt]):money(it.price);
 const ctl=it=>{const q=cart[key(it)]||0;return q?`<div class="step"><button type="button" data-a="-" data-id="${it.id}" aria-label="Remove one ${esc(it.name)}">−</button><output aria-live="polite">${q}</output><button type="button" data-a="+" data-id="${it.id}" aria-label="Add one ${esc(it.name)}">+</button></div>`:`<button type="button" class="add" data-a="+" data-id="${it.id}" aria-label="Add ${esc(it.name)}">+</button>`};
 const qtyAll=id=>Object.entries(cart).filter(([k])=>k.split('|')[0]===id).reduce((a,[,q])=>a+q,0);
-const pic=it=>it.img==='soon'?'<div class="soon"><b>Moments</b><small>Photo coming soon</small></div>':`<img src="${P+it.img}.jpg" alt="" loading="lazy">`;
 const card=it=>{const q=qtyAll(it.id);
  const opts=it.opt?`<div class="opts">${Object.keys(it.price).map(o=>`<button type="button" data-o="${o}" data-id="${it.id}" aria-pressed="${o===it.opt}">${o} ${money(it.price[o])}</button>`).join('')}</div>`:'';
  if(!it.img)return `<article class="card${q?' has':''}" data-id="${it.id}"><div class="info"><h3>${esc(it.name)}</h3>${it.desc?`<small>${esc(it.desc)}</small>`:''}<div class="row"><span class="price">${priceTxt(it)}</span>${ctl(it)}</div></div></article>`;
- return `<article class="card${q?' has':''}" data-id="${it.id}"><div class="pic">${pic(it)}${q?`<span class="qtag">${q} in order</span>`:''}</div><div class="info"><h3>${esc(it.name)}</h3>${it.desc?`<small>${esc(it.desc)}</small>`:''}${opts}<div class="row"><span class="price">${priceTxt(it)}</span>${ctl(it)}</div></div></article>`};
+ return `<article class="card${q?' has':''}" data-id="${it.id}"><div class="pic"><img src="${P+it.img}.jpg" alt="" loading="lazy">${q?`<span class="qtag">${q} in order</span>`:''}</div><div class="info"><h3>${esc(it.name)}</h3>${it.desc?`<small>${esc(it.desc)}</small>`:''}${opts}<div class="row"><span class="price">${priceTxt(it)}</span>${ctl(it)}</div></div></article>`};
 const render=()=>{
  const q=document.getElementById('q').value.trim().toLowerCase();let any=false;
  menu.innerHTML=M.map(c=>{const list=c.i.map((r,j)=>items[c.id+j]).filter(it=>!q||(it.name+' '+it.desc+' '+c.t).toLowerCase().includes(q));
@@ -237,7 +235,7 @@ const today=new Date(),pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear
 const dt=document.getElementById('dt');dt.min=ymd(today);dt.value=ymd(today);
 const tm=document.getElementById('tm');tm.innerHTML='<option value="">Choose a time</option>'+Array.from({length:21},(_,i)=>{const h=8+Math.floor(i/2),m=i%2?'30':'00';const lab=`${(h-1)%12+1}:${m} ${h<12?'AM':'PM'}`;return `<option>${lab}</option>`}).join('');
 const drawLines=()=>{const ls=lines();
- L.innerHTML=ls.length?ls.map(l=>`<div class="li">${l.it.img&&l.it.img!=='soon'?`<img src="${P+l.it.img}.jpg" alt="">`:'<span style="width:56px"></span>'}<div class="nm"><b>${esc(l.it.name)}${l.opt?` · ${l.opt}`:''}</b><small>${l.u==null?'Price upon request':money(l.u)+' each'}</small></div><div class="step"><button type="button" data-k="${l.k}" data-d="-1" aria-label="Remove one">−</button><output>${l.q}</output><button type="button" data-k="${l.k}" data-d="1" aria-label="Add one">+</button></div><span class="sub">${l.sub==null?'—':money(l.sub)}</span></div>`).join(''):'<p class="msg" style="padding:20px 0">Your order is empty.</p>';
+ L.innerHTML=ls.length?ls.map(l=>`<div class="li">${l.it.img?`<img src="${P+l.it.img}.jpg" alt="">`:'<span style="width:56px"></span>'}<div class="nm"><b>${esc(l.it.name)}${l.opt?` · ${l.opt}`:''}</b><small>${l.u==null?'Price upon request':money(l.u)+' each'}</small></div><div class="step"><button type="button" data-k="${l.k}" data-d="-1" aria-label="Remove one">−</button><output>${l.q}</output><button type="button" data-k="${l.k}" data-d="1" aria-label="Add one">+</button></div><span class="sub">${l.sub==null?'—':money(l.sub)}</span></div>`).join(''):'<p class="msg" style="padding:20px 0">Your order is empty.</p>';
  document.getElementById('tot2').textContent=money(total());setTot3()};
 L.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;change(b.dataset.k,+b.dataset.d);drawLines();render();if(!lines().length)sheet.close()});
 document.getElementById('openCart').addEventListener('click',()=>{drawLines();try{sheet.showModal()}catch(e){sheet.setAttribute('open','')}});

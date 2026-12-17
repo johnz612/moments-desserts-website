@@ -17,4 +17,4 @@ Still to confirm with Moments: street address, opening hours and pickup times.
 
 ## Photos
 
-All photos are Moments' own. Menu items without a real photo yet show a "Photo coming soon" tile: almond croissant, kouign-amann, ube twist, ham & cheese croissant, smoked salmon (croissant and sandwich), Island Classic sandwich, Choco Royale, Exotic Mango Dome, strawberry guava tart, tiramisu, matcha drinks, espresso, Americano, affogato and teas. Menu items and prices come from the Moments menu.
+Most product photos are Moments' own photos (December 2026). These still use free sample images from [Unsplash](https://unsplash.com) (Unsplash License) until Moments has its own: tiramisu, matcha drinks, Island Classic sandwich, espresso and iced lattes, teas, affogato, kouign-amann, cinnamon roll, almond croissant, savory croissants, cakes and tarts, and the Nutella lava roll and ube twist cards. Menu items and prices come from the Moments menu.
